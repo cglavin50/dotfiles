@@ -29,10 +29,6 @@
 
     matugen = {
       url = "github:/InioX/Matugen";
-    };
-
-    nixcord = {
-      url = "github:kaylorben/nixcord";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -41,11 +37,6 @@
     #   inputs.nixpkgs.follows = "nixpkgs";
     # };
 
-    rose-pine-hyprcursor = {
-      url = "github:ndom91/rose-pine-hyprcursor";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -53,14 +44,11 @@
 
     zen-nebula = {
       url = "github:JustAdumbPrsn/Nebula-A-Minimal-Theme-for-Zen-Browser";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     spicetify-nix = {
       url = "github:Gerg-L/spicetify-nix";
-    };
-
-    quickshell = {
-      url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -78,11 +66,12 @@
     # noctalia = {
     #   url = "github:noctalia-dev/noctalia-shell";
     #   inputs.nixpkgs.follows = "nixpkgs";
-    #   inputs.quickshell.follows = "quickshell"; # Use same quickshell version
+    #   inputs.quickshell.follows = "quickshell"; # re-add a quickshell input above to use this
     # };
 
     omp = {
-        url = "github:nklmilojevic/omp-flake";
+      url = "github:nklmilojevic/omp-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 

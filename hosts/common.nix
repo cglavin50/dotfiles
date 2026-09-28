@@ -342,6 +342,23 @@ in {
         "flakes"
       ];
       warn-dirty = false;
+
+      # nix-community mirrors most of the flake ecosystem we pull from
+      # (home-manager, agenix, and a lot of what those depend on) - saves
+      # source builds that cache.nixos.org alone won't have.
+      substituters = ["https://nix-community.cachix.org"];
+      trusted-public-keys = ["nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="];
+
+      # honor extra-substituters a flake input declares in its own
+      # nixConfig (e.g. niri-flake's niri.cachix.org, gated behind this
+      # since it's otherwise silently ignored non-interactively) - fine
+      # to trust here since every input in flake.nix is hand-picked.
+      accept-flake-config = true;
+
+      # keep build-time-only dependency outputs around after nh's
+      # periodic GC, so rebuilding against an unchanged input doesn't
+      # refetch/rebuild them from scratch.
+      keep-outputs = true;
     };
     optimise.automatic = true;
     package = pkgs.nixVersions.latest;
