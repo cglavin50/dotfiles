@@ -1,13 +1,4 @@
 {pkgs, ...}: {
-  # programs.dsearch.enable = true;
-
-  # not exposed to home manager
-  # services.displayManager.dms-greeter = {
-  #   enable = true;
-  #   compositor.name = "niri";
-  #   configHome = "/home/cooper";
-  # };
-
   programs.dank-material-shell = {
     enable = true;
     systemd = {
@@ -126,82 +117,4 @@
       privacyShowScreenShareIcon = false;
     };
   };
-
-  # home.packages = with pkgs; [
-  #   dms-shell
-  #   quickshell
-  #   khal
-  # ];
-  #
-  # programs.dms-shell = {
-  #   enable = true;
-  #   package = inputs.dms.packages.${pkgs.stdenv.hostPlatform.system}.default;
-  #
-  #   systemd = {
-  #     enable = true; # Systemd service for auto-start
-  #     restartIfChanged = true; # Auto-restart dms.service when dms-shell changes
-  #   };
-  #
-  #   # Core features
-  #   enableSystemMonitoring = true; # System monitoring widgets (dgop)
-  #   enableVPN = true; # VPN management widget
-  #   enableDynamicTheming = true; # Wallpaper-based theming (matugen)
-  #   enableAudioWavelength = true; # Audio visualizer (cava)
-  #   enableCalendarEvents = true; # Calendar integration (khal)
-  #   enableClipboardPaste = true; # Pasting from the clipboard history (wtype)
-  # };
-  #
-
-  # xdg.configFile."khal/config".text = ''
-  #   [calendars]
-  #   # Add your calendar configurations here
-  #   # Example:
-  #   # [[local_calendar]]
-  #   # path = ~/.local/share/khal/calendars/default
-  #   # color = dark blue
-  # '';
-  #
-  # xdg.configFile."dms/settings.json".text = builtins.toJSON {
-  #   # dynamic theming
-  #   currentThemeName = "dynamic";
-  #   matugenScheme = "scheme-tonal-spot";
-  #   runUserMatugenTemplates = true;
-  #   blurWallpaperOnOverview = true;
-  #   syncModeWithPortal = true;
-  #   iconTheme = "System Default";
-  #   borderColor = "surfaceText";
-  #   widgetOutlineColor = "primary";
-  #   gtkThemingEnabled = false;
-  #   qtThemingEnabled = false;
-  #   terminalsAlwaysDark = true;
-  #
-  #   # font
-  #   fontFamily = "FiraCode Nerd Font";
-  #   monoFontFamily = "JetBrainsMonoNL Nerd Font Propo";
-  #
-  #   # dock config
-  #   showDock = true;
-  #   dockAutoHide = true;
-  #   dockGroupByApp = true;
-  #   dockOpenOnOverview = true;
-  #   dockPosition = 1;
-  #   dockBottomGa = 0;
-  #   dockMargin = 0;
-  #   dockIconSize = 40;
-  #   dockIndicatorStyle = "line";
-  #   dockBorderEnabled = true;
-  #   dockBorderColor = "secondary";
-  #   dockBorderOpacity = 1;
-  #   dockBorderThickness = 1;
-  #
-  #   # widget config
-  #   widgetBackgroundColor = "sch";
-  #   widgetColorMode = "colorful";
-  #   use24HourClock = false;
-  #   showSeconds = true;
-  #   useFahrenheit = true;
-  #   privacyShowMicIcon = false;
-  #   privacyShowCameraIcon = false;
-  #   privacyShowScreenShareIcon = false;
-  # };
 }

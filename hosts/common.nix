@@ -27,7 +27,7 @@ in {
 
   users.users.${username} = {
     isNormalUser = true;
-    extraGroups = ["wheel"]; # enable 'sudo'
+    extraGroups = ["wheel" "input"]; # wheel: sudo; input: raw access to /dev/input (joysticks/controllers)
   };
 
   users.users.noah = {
@@ -84,6 +84,9 @@ in {
 
       inputs.dms.homeModules.dank-material-shell # pass in dms homeManager module imported from flake
       ../modules/desktop/dms
+
+      inputs.dankcalendar.homeModules.dank-calendar
+      ../modules/desktop/dms/calendar.nix
 
       inputs.omp.homeManagerModules.default
       {
@@ -204,6 +207,7 @@ in {
         ethtool
         sysstat
         television
+        hyfetch
 
         fuzzel # launcher
 

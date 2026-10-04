@@ -90,14 +90,14 @@
           # than ~40% of an ultrawide; leaves room to scroll in a
           # browser or second terminal alongside it.
           matches = [{app-id = "kitty";}];
-          default-column-width.proportion = 0.4;
+          default-column-width.proportion = 1.0;
         }
         {
           # zen browser: verify the real app-id with `niri msg windows`
           # after first launch (Firefox forks sometimes report
           # "zen-alpha" or "zen-twilight" instead of "zen").
           matches = [{app-id = "^[Zz]en.*";}];
-          default-column-width.proportion = 0.55;
+          default-column-width.proportion = 1.0;
         }
       ];
 
@@ -130,7 +130,7 @@
         # screen width, instead of it hugging whichever edge you
         # scrolled from - much nicer on a wide monitor than the
         # default edge-anchored scroll.
-        center-focused-column = "on-overflow";
+        # center-focused-column = "on-overflow";
         # a lone window on a workspace centers itself instead of
         # sitting flush against the left edge; the moment a second
         # column shows up, this stops applying and center-focused-column
@@ -187,6 +187,7 @@
         "Super+Shift+R".action =
           sh "wf-recorder -f ${config.home.homeDirectory}/Videos/recording-$(date +%Y%m%d-%H%M%S).mp4";
         "Super+Shift+M".action = sh "dms ipc call theme toggle";
+        "Alt+W".action = sh "dms ipc wallpaperCarousel toggle";
       };
     };
   };
