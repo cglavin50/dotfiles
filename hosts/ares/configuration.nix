@@ -2,6 +2,7 @@
   pkgs,
   hostname,
   username,
+  goPinned,
   ...
 }: {
   imports = [
@@ -13,7 +14,6 @@
     # modules
     ../../modules/hardware/nvidia.nix
     ../../modules/programs/steam
-    # ../../modules/programs/home-assistant
   ];
 
   # Use the systemd-boot EFI boot loader. Move to common?
@@ -38,6 +38,7 @@
 
   environment.systemPackages = with pkgs; [
     vim
+    goPinned # Go 1.27.4 (pinned, latest)
   ];
   system.stateVersion = "25.11";
 }

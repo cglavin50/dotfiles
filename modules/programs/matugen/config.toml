@@ -1,20 +1,14 @@
+[config]
+
 [config.wallpaper]
 command = "swww"
 arguments = ["img", "--transition-type", "center"]
 
-[templates.hyprland]
-input_path = '~/.config/matugen/templates/hyprland-colors.conf'
-output_path = '~/.config/hypr/colors.conf'
-post_hook = 'hyprctl reload'
+[templates]
 
 [templates.kitty]
 input_path = '~/.config/matugen/templates/kitty-colors.conf'
 output_path = '~/.config/kitty/colors.conf'
-
-[templates.waybar]
-input_path = '~/.config/matugen/templates/waybar.css'
-output_path = '~/.config/waybar/colors.css'
-post_hook = 'pkill waybar && waybar &'
 
 [templates.discord]
 input_path = '~/.config/matugen/templates/midnight-discord.css'

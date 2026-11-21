@@ -3,3 +3,9 @@
 
 # ignore build garbage
 *.lock
+
+# nix build output symlink
+result
+
+# aider tool chat log
+.aider.chat.history.md

@@ -105,7 +105,6 @@
         {
           matches = [
             {
-              # namespace = "^noctalia-wallpaper.*$";
               namespace = "^quickshell$";
             }
           ];
@@ -121,9 +120,9 @@
         default-column-width.proportion = 0.5;
         # quick-cycle sizes for Super+R below: third / half / two-thirds
         preset-column-widths = [
-          {proportion = 0.33;}
+          {proportion = 0.33333;}
           {proportion = 0.5;}
-          {proportion = 0.67;}
+          {proportion = 0.66667;}
           {proportion = 1.0;}
         ];
         # keep the active column centered once columns overflow the
@@ -157,6 +156,16 @@
         "Ctrl+J".action = focus-workspace-down;
         "Ctrl+K".action = focus-workspace-up;
 
+        "Alt+1".action = focus-workspace 1;
+        "Alt+2".action = focus-workspace 2;
+        "Alt+3".action = focus-workspace 3;
+        "Alt+4".action = focus-workspace 4;
+        "Alt+5".action = focus-workspace 5;
+        "Alt+6".action = focus-workspace 6;
+        "Alt+7".action = focus-workspace 7;
+        "Alt+8".action = focus-workspace 8;
+        "Alt+9".action = focus-workspace 9;
+
         "Ctrl+Shift+H".action = move-column-left;
         "Ctrl+Shift+L".action = move-column-right;
         "Ctrl+Shift+J".action = move-window-down;
@@ -184,10 +193,16 @@
         "Super+T".action = sh "dms ipc call dash toggle \"media\"";
         "Super+Comma".action = sh "dms ipc call settings toggle";
         "Ctrl+Alt+Delete".action = sh "dms ipc lock lock";
+        "Ctrl+Alt+P".action = sh "dms ipc call powermenu toggle";
         "Super+Shift+R".action =
           sh "wf-recorder -f ${config.home.homeDirectory}/Videos/recording-$(date +%Y%m%d-%H%M%S).mp4";
         "Super+Shift+M".action = sh "dms ipc call theme toggle";
         "Alt+W".action = sh "dms ipc wallpaperCarousel toggle";
+        "Alt+Period".action = sh "dms ipc call widget toggle dankscale"; # Dankscale popout
+
+        "F10".action = spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle";
+        "F11".action = spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%-";
+        "F12".action = spawn "wpctl" "set-volume" "-l" "1" "@DEFAULT_AUDIO_SINK@" "5%+";
       };
     };
   };

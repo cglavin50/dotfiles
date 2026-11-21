@@ -41,13 +41,14 @@
           hash = "sha256-o2FDz3q4ACF8ek3s0x2KDbrvGzv8AFEg2O2Q9vDDl8M=";
         };
       };
-      Tailscale = {
+      # Dankscale — full Tailscale manager (replaces the simple dms-tailscale toggle)
+      Dankscale = {
         enable = true;
         src = pkgs.fetchFromGitHub {
-          owner = "cglavin50";
-          repo = "dms-tailscale";
-          rev = "554b5d0373861b67890abef92d0c535b58f22724";
-          hash = "sha256-JrUvxTp9fd5+3wxuSAUZXIl6EjCoyFD9D5kR4vTurfU=";
+          owner = "dwright134";
+          repo = "dms-dankscale";
+          rev = "fb21277e45a2c77eeb53de48a2008f07ea6892aa";
+          hash = "sha256-YyFdgds1XBBVo4RYJTpK6z/U35vyEV01vYFoyTNM98M=";
         };
       };
 
@@ -105,6 +106,79 @@
       dockBorderColor = "secondary";
       dockBorderOpacity = 1;
       dockBorderThickness = 1;
+
+      # bar config
+      # NOTE: settings.json is home-manager-managed (root-owned store file), so DMS's
+      # Settings → Bar editor cannot persist changes — the full bar config is pinned here.
+      barConfigs = [
+        {
+          id = "default";
+          name = "Main Bar";
+          enabled = true;
+          position = 0;
+          screenPreferences = [ "all" ];
+          showOnLastDisplay = true;
+          leftWidgets = [ "launcherButton" "workspaceSwitcher" "focusedWindow" ];
+          centerWidgets = [ "music" "clock" "weather" ];
+          rightWidgets = [
+            "dankscale"
+            "systemTray"
+            "clipboard"
+            "cpuUsage"
+            "memUsage"
+            "notificationButton"
+            "battery"
+            "controlCenterButton"
+          ];
+          spacing = 4;
+          innerPadding = 4;
+          barLengthPadding = 0;
+          bottomGap = 0;
+          attachToScreenEdge = false;
+          transparency = 1.0;
+          widgetTransparency = 1.0;
+          squareCorners = false;
+          noBackground = false;
+          maximizeWidgetIcons = false;
+          maximizeWidgetText = false;
+          removeWidgetPadding = false;
+          widgetPadding = 8;
+          batteryColorMode = "theme";
+          gothCornersEnabled = false;
+          gothCornerRadiusOverride = false;
+          gothCornerRadiusValue = 12;
+          borderEnabled = false;
+          borderColor = "surfaceText";
+          borderOpacity = 1.0;
+          borderThickness = 1;
+          widgetOutlineEnabled = false;
+          widgetOutlineColor = "primary";
+          widgetOutlineOpacity = 1.0;
+          widgetOutlineThickness = 1;
+          fontScale = 1.0;
+          iconScale = 1.0;
+          autoHide = false;
+          autoHideStrict = false;
+          autoHideDelay = 250;
+          showOnWindowsOpen = false;
+          openOnOverview = false;
+          visible = true;
+          popupGapsAuto = true;
+          popupGapsManual = 4;
+          maximizeDetection = true;
+          useOverlayLayer = false;
+          scrollEnabled = true;
+          scrollXBehavior = "column";
+          scrollYBehavior = "workspace";
+          shadowIntensity = 0;
+          shadowOpacity = 60;
+          shadowColorMode = "default";
+          shadowCustomColor = "#000000";
+          clickThrough = false;
+          hoverPopouts = false;
+          hoverPopoutDelay = 150;
+        }
+      ];
 
       # widget config
       widgetBackgroundColor = "sch";

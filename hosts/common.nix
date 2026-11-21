@@ -4,6 +4,7 @@
   outputs,
   pkgs,
   pkgs-unstable,
+  goPinned,
   username,
   browser,
   terminal,
@@ -16,13 +17,12 @@ in {
   imports = [
     inputs.home-manager.nixosModules.home-manager
     ../modules/hardware/interception-tools/interception-tools.nix
-    # ../modules/hardware/interception-tools/default.nix
-    # ../modules/desktop/greetd
-    # ../modules/programs/flameshot
     ../modules/desktop/niri/system.nix
     ../modules/programs/thunar
 
     ../modules/desktop/dms/greeter.nix # not exposed to home manager
+    inputs.mangowm.nixosModules.mango
+    ../modules/desktop/mango/system.nix
   ];
 
   users.users.${username} = {
@@ -54,6 +54,21 @@ in {
   services.tailscale = {
     enable = true;
     useRoutingFeatures = "client";
+    # Pin tailscale 1.104.7 (newest release; channels lag behind). Built with
+    # goPinned (1.27.4), satisfying the go.mod floor nixpkgs' default go can't.
+    package =
+      ((pkgs-unstable.tailscale.override {
+        buildGo127Module = pkgs-unstable.buildGoModule.override { go = goPinned; };
+      }).overrideAttrs (old: {
+        version = "1.104.7";
+        src = pkgs-unstable.fetchFromGitHub {
+          owner = "tailscale";
+          repo = "tailscale";
+          rev = "cbc74fe48ef1b1649f69a4d9a602319427e25102";
+          hash = "sha256-6bCZpWZY4IYF5Vz/a65naqAa83IIPvmk2yuqet317n8=";
+        };
+        vendorHash = "sha256-IJ0m56UP0RyMBE5eQeQ082EMJZfvrgE37lfPHE2ujCA=";
+      }));
     extraUpFlags = [
       "--accept-routes"
     ];
@@ -73,12 +88,11 @@ in {
     sharedModules = [
       ../modules/programs/minecraft
 
-      # ../modules/desktop/hyprland
       ../modules/desktop/niri
       inputs.niri.homeModules.niri
 
-      # ../modules/desktop/noctalia
-      # inputs.noctalia.homeModules.default
+      ../modules/desktop/mango
+      inputs.mangowm.hmModules.mango
 
       ../modules/programs/nautilus
 
@@ -93,19 +107,13 @@ in {
         programs.omp.enable = true;
       }
 
-      # ../modules/desktop/waybar
       ../modules/programs/tmux
       inputs.nvim.homeModules.default
       ../modules/programs/zsh
       inputs.matugen.nixosModules.default
       ../modules/programs/matugen
       ../modules/programs/kitty
-      # inputs.nixcord.homeModules.nixcord
-      # ../modules/programs/nixcord
-      # inputs.hyprpanel.homeManagerModules.hyprpanel
-      # ../modules/desktop/hyprpanel
       ../modules/desktop/dunst
-      # ../modules/desktop/mako
       inputs.zen-browser.homeModules.beta
       inputs.zen-nebula.homeModules.default
       ../modules/programs/zen
@@ -113,10 +121,8 @@ in {
       ../modules/programs/wofi
       ../modules/programs/ranger
       inputs.spicetify-nix.homeManagerModules.spicetify
-      # spicePkgs
       ../modules/programs/spicetify
       ../modules/programs/cava
-      # ../modules/desktop/hyprlock
       ../modules/programs/aider-chat # manages our aider config
       inputs.agenix.homeManagerModules.default
     ];
@@ -209,9 +215,10 @@ in {
         television
         hyfetch
 
-        fuzzel # launcher
+        modrinth-app
+        pciutils # provides lspci, used by Sodium's graphics adapter probe
 
-        # inputs.quickshell.packages.${pkgs.system}.default
+        fuzzel # launcher
 
         tree-sitter
 
@@ -270,13 +277,12 @@ in {
   # xdg.portal = {
   #   enable = true;
   #   extraPortals = with pkgs; [
-  #     xdg-desktop-portal-hyprland
   #     xdg-desktop-portal-gtk # add GTK support
   #   ];
   #
   #   config = {
   #     common = {
-  #       default = ["hyprland" "gtk"];
+  #       default = ["gtk"];
   #     };
   #   };
   # };
@@ -338,6 +344,20 @@ in {
       };
       flake = "/home/${username}/dotfiles";
     };
+    # allows running prebuilt dynamically-linked binaries (e.g. Modrinth
+    # App's downloaded Java runtimes) that expect a standard FHS loader
+    nix-ld = {
+      enable = true;
+      libraries = with pkgs; [
+        stdenv.cc.cc.lib
+        zlib
+        glib
+        libGL
+        fontconfig
+        freetype
+        dbus
+      ];
+    };
   };
   nix = {
     settings = {
@@ -367,5 +387,14 @@ in {
     optimise.automatic = true;
     package = pkgs.nixVersions.latest;
   };
-  system.stateVersion = "25.11";
+
+  # Remap keyboard key that sends XF86LaunchA (evdev 128) to F3.
+  # The hardware key sends the wrong evdev code; hwdb catches it
+  # before the keyboard driver processes it.
+  # Note: if 'showkey -s' gives a different scancode, replace e3
+  # with the correct value below.
+  services.udev.extraHwdb = ''
+    evdev:atkbd:dmi:bvn*:bvr*:bd*:svn*:pn*:
+     KEYBOARD_KEY_e3=f3
+  '';
 }
