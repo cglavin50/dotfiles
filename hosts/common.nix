@@ -23,11 +23,13 @@ in {
     ../modules/desktop/dms/greeter.nix # not exposed to home manager
     inputs.mangowm.nixosModules.mango
     ../modules/desktop/mango/system.nix
+
+    inputs.rex.nixosModules.default
   ];
 
   users.users.${username} = {
     isNormalUser = true;
-    extraGroups = ["wheel" "input"]; # wheel: sudo; input: raw access to /dev/input (joysticks/controllers)
+    extraGroups = ["wheel" "input" "rex"]; # wheel: sudo; input: raw access to /dev/input (joysticks/controllers); rex: shared rex server
   };
 
   users.users.noah = {
@@ -49,6 +51,9 @@ in {
       xdg-desktop-portal-gtk
     ];
   };
+
+  # rex remote execution: one shared server as the rex account; rex group members connect
+  services.rex.enable = true;
 
   # tailscale enabled for homelab
   services.tailscale = {
