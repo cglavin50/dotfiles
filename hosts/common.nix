@@ -29,7 +29,7 @@ in {
 
   users.users.${username} = {
     isNormalUser = true;
-    extraGroups = ["wheel" "input" "rex"]; # wheel: sudo; input: raw access to /dev/input (joysticks/controllers); rex: shared rex server
+    extraGroups = ["wheel" "input"]; # wheel: sudo; input: raw access to /dev/input (joysticks/controllers)
   };
 
   users.users.noah = {
@@ -52,8 +52,15 @@ in {
     ];
   };
 
-  # rex remote execution: one shared server as the rex account; rex group members connect
-  services.rex.enable = true;
+  # rex remote execution: login server maps tailnet identity -> account. Sessions run
+  # AS the mapped account (cooper), so remote sessions land in cooper's real home/env.
+  # PAM refuses accounts with nologin shells; cooper uses zsh (defaultUserShell). Only
+  # callers listed in principals connect; add others (e.g. noah) here as needed.
+  services.rex.loginServer = {
+    enable = true;
+    accounts.cooper.principals = ["tailscale:cglavin50@github"];
+    tailscaleServe.enable = true;
+  };
 
   # tailscale enabled for homelab
   services.tailscale = {
@@ -62,8 +69,8 @@ in {
     # Pin tailscale 1.104.7 (newest release; channels lag behind). Built with
     # goPinned (1.27.4), satisfying the go.mod floor nixpkgs' default go can't.
     package =
-      ((pkgs-unstable.tailscale.override {
-        buildGo127Module = pkgs-unstable.buildGoModule.override { go = goPinned; };
+      (pkgs-unstable.tailscale.override {
+        buildGo127Module = pkgs-unstable.buildGoModule.override {go = goPinned;};
       }).overrideAttrs (old: {
         version = "1.104.7";
         src = pkgs-unstable.fetchFromGitHub {
@@ -73,7 +80,7 @@ in {
           hash = "sha256-6bCZpWZY4IYF5Vz/a65naqAa83IIPvmk2yuqet317n8=";
         };
         vendorHash = "sha256-IJ0m56UP0RyMBE5eQeQ082EMJZfvrgE37lfPHE2ujCA=";
-      }));
+      });
     extraUpFlags = [
       "--accept-routes"
     ];
