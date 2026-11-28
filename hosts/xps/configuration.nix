@@ -15,13 +15,13 @@
   hardware.bluetooth.enable = true;
   hardware.bluetooth.powerOnBoot = true;
 
-  services.blueman.enable = true;
+  # services.blueman.enable = true;
 
   services.upower.enable = true;
 
   networking.hostName = hostname;
   networking.nameservers = [
-    # "192.168.1.50"
+    "10.0.0.50"
     "1.1.1.1"
     "8.8.8.8"
   ]; # use homelab on this machine
