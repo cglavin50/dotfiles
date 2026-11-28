@@ -14,6 +14,7 @@
     # modules
     ../../modules/hardware/nvidia.nix
     ../../modules/programs/steam
+    ../../modules/programs/zwift
   ];
 
   # Use the systemd-boot EFI boot loader. Move to common?

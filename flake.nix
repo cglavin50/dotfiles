@@ -47,6 +47,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    zwift = {
+      url = "github:netbrain/zwift";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # hyprpanel = {
     #   url = "github:Jas-SinghFSU/HyprPanel";
     #   inputs.nixpkgs.follows = "nixpkgs";
@@ -122,14 +127,13 @@
     };
     # Pin Go 1.27.4 (latest release; nixpkgs channels lag). Built from source via
     # nixpkgs' go derivation, so bumping = point at the new src tarball.
-    goPinned =
-      (pkgs-unstable.go_1_27.overrideAttrs (old: {
-        version = "1.27.4";
-        src = pkgs-unstable.fetchurl {
-          url = "https://go.dev/dl/go1.27.4.src.tar.gz";
-          sha256 = "73cfb8571aec0c01177687db87163d46aa20e9779672772891aa17654d9a6099";
-        };
-      }));
+    goPinned = pkgs-unstable.go_1_27.overrideAttrs (old: {
+      version = "1.27.4";
+      src = pkgs-unstable.fetchurl {
+        url = "https://go.dev/dl/go1.27.4.src.tar.gz";
+        sha256 = "73cfb8571aec0c01177687db87163d46aa20e9779672772891aa17654d9a6099";
+      };
+    });
   in {
     nixosConfigurations = {
       ares = nixpkgs.lib.nixosSystem {

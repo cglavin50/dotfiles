@@ -602,7 +602,8 @@
         "rex": "rex",
         "spicetify-nix": "spicetify-nix",
         "zen-browser": "zen-browser",
-        "zen-nebula": "zen-nebula"
+        "zen-nebula": "zen-nebula",
+        "zwift": "zwift"
       }
     },
     "scenefx": {
@@ -797,6 +798,26 @@
       "original": {
         "owner": "JustAdumbPrsn",
         "repo": "Nebula-A-Minimal-Theme-for-Zen-Browser",
+        "type": "github"
+      }
+    },
+    "zwift": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795876175,
+        "narHash": "sha256-tlNe+98MyTpuDaPbaJfFbVgN4ZSBTQOqN4RUr6OEqu0=",
+        "owner": "netbrain",
+        "repo": "zwift",
+        "rev": "2438b9bf6ac6ccdfb5dc452b4cad0dcef37d5514",
+        "type": "github"
+      },
+      "original": {
+        "owner": "netbrain",
+        "repo": "zwift",
         "type": "github"
       }
     }
